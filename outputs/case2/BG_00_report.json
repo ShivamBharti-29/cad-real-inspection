@@ -1,0 +1,134 @@
+[
+  {
+    "part_name": "Side cover-1",
+    "stencil_value": 2,
+    "status": "Present",
+    "confidence_score": 1.185,
+    "bbox": [
+      1038,
+      622,
+      877,
+      698
+    ]
+  },
+  {
+    "part_name": "Small_Washer_2",
+    "stencil_value": 8,
+    "status": "Absent",
+    "confidence_score": 0.167,
+    "bbox": [
+      534,
+      288,
+      1839,
+      1324
+    ]
+  },
+  {
+    "part_name": "Bolts_M10_5",
+    "stencil_value": 15,
+    "status": "Present",
+    "confidence_score": 1.244,
+    "bbox": [
+      548,
+      1163,
+      1324,
+      305
+    ]
+  },
+  {
+    "part_name": "Bolts_M10_4",
+    "stencil_value": 16,
+    "status": "Absent",
+    "confidence_score": 0.153,
+    "bbox": [
+      534,
+      288,
+      1838,
+      1324
+    ]
+  },
+  {
+    "part_name": "Bolts_M10_1",
+    "stencil_value": 19,
+    "status": "Present",
+    "confidence_score": 1.5,
+    "bbox": [
+      505,
+      413,
+      81,
+      1055
+    ]
+  },
+  {
+    "part_name": "Nuts_M8_2",
+    "stencil_value": 24,
+    "status": "Absent",
+    "confidence_score": 0.23,
+    "bbox": [
+      535,
+      288,
+      1837,
+      1324
+    ]
+  },
+  {
+    "part_name": "Bolts_M8_4",
+    "stencil_value": 28,
+    "status": "Present",
+    "confidence_score": 1.5,
+    "bbox": [
+      580,
+      1167,
+      616,
+      290
+    ]
+  },
+  {
+    "part_name": "Bolts_M8_3",
+    "stencil_value": 29,
+    "status": "Present",
+    "confidence_score": 1.5,
+    "bbox": [
+      540,
+      423,
+      1332,
+      872
+    ]
+  },
+  {
+    "part_name": "Bolts_M8_2",
+    "stencil_value": 30,
+    "status": "Present",
+    "confidence_score": 1.5,
+    "bbox": [
+      1073,
+      651,
+      120,
+      136
+    ]
+  },
+  {
+    "part_name": "Bolts_M8_1",
+    "stencil_value": 31,
+    "status": "Present",
+    "confidence_score": 1.308,
+    "bbox": [
+      1766,
+      658,
+      123,
+      134
+    ]
+  },
+  {
+    "part_name": "Box",
+    "stencil_value": 32,
+    "status": "Present",
+    "confidence_score": 1.449,
+    "bbox": [
+      535,
+      288,
+      1837,
+      1324
+    ]
+  }
+]

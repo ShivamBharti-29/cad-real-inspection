@@ -1,0 +1,182 @@
+[
+  {
+    "part_name": "side_cover",
+    "stencil_value": 1,
+    "status": "Absent",
+    "confidence_score": 0.418,
+    "bbox": [
+      1254,
+      192,
+      1821,
+      1929
+    ]
+  },
+  {
+    "part_name": "box",
+    "stencil_value": 2,
+    "status": "Present",
+    "confidence_score": 0.495,
+    "bbox": [
+      1254,
+      193,
+      1821,
+      1928
+    ]
+  },
+  {
+    "part_name": "large_washer_5",
+    "stencil_value": 6,
+    "status": "Present",
+    "confidence_score": 0.957,
+    "bbox": [
+      1405,
+      879,
+      1530,
+      1177
+    ]
+  },
+  {
+    "part_name": "large_washer_4",
+    "stencil_value": 7,
+    "status": "Present",
+    "confidence_score": 0.811,
+    "bbox": [
+      1243,
+      888,
+      1621,
+      1155
+    ]
+  },
+  {
+    "part_name": "large_washer_3",
+    "stencil_value": 8,
+    "status": "Present",
+    "confidence_score": 1.133,
+    "bbox": [
+      1262,
+      879,
+      1673,
+      1213
+    ]
+  },
+  {
+    "part_name": "large_washer_2",
+    "stencil_value": 9,
+    "status": "Present",
+    "confidence_score": 1.266,
+    "bbox": [
+      1554,
+      633,
+      1095,
+      1420
+    ]
+  },
+  {
+    "part_name": "large_washer_1",
+    "stencil_value": 10,
+    "status": "Present",
+    "confidence_score": 0.906,
+    "bbox": [
+      2658,
+      879,
+      277,
+      255
+    ]
+  },
+  {
+    "part_name": "M8_nuts_3",
+    "stencil_value": 16,
+    "status": "Present",
+    "confidence_score": 0.53,
+    "bbox": [
+      1450,
+      634,
+      1198,
+      1421
+    ]
+  },
+  {
+    "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+    "stencil_value": 22,
+    "status": "Present",
+    "confidence_score": 0.85,
+    "bbox": [
+      2589,
+      1883,
+      173,
+      159
+    ]
+  },
+  {
+    "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+    "stencil_value": 23,
+    "status": "Present",
+    "confidence_score": 0.601,
+    "bbox": [
+      2080,
+      1471,
+      180,
+      182
+    ]
+  },
+  {
+    "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+    "stencil_value": 24,
+    "status": "Present",
+    "confidence_score": 0.792,
+    "bbox": [
+      2494,
+      660,
+      422,
+      464
+    ]
+  },
+  {
+    "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+    "stencil_value": 25,
+    "status": "Present",
+    "confidence_score": 0.617,
+    "bbox": [
+      1450,
+      962,
+      191,
+      213
+    ]
+  },
+  {
+    "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+    "stencil_value": 26,
+    "status": "Present",
+    "confidence_score": 0.795,
+    "bbox": [
+      1555,
+      1931,
+      157,
+      160
+    ]
+  },
+  {
+    "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+    "stencil_value": 27,
+    "status": "Present",
+    "confidence_score": 1.5,
+    "bbox": [
+      1244,
+      889,
+      36,
+      131
+    ]
+  },
+  {
+    "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+    "stencil_value": 32,
+    "status": "Present",
+    "confidence_score": 0.968,
+    "bbox": [
+      2494,
+      660,
+      97,
+      64
+    ]
+  }
+]
