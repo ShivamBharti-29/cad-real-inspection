@@ -1,17 +1,5 @@
 [
   {
-    "part_name": "side_cover",
-    "stencil_value": 1,
-    "status": "Absent",
-    "confidence_score": 0.418,
-    "bbox": [
-      1254,
-      192,
-      1821,
-      1929
-    ]
-  },
-  {
     "part_name": "box",
     "stencil_value": 2,
     "status": "Present",
@@ -21,7 +9,8 @@
       193,
       1821,
       1928
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "large_washer_5",
@@ -33,7 +22,8 @@
       879,
       1530,
       1177
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "large_washer_4",
@@ -45,7 +35,8 @@
       888,
       1621,
       1155
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "large_washer_3",
@@ -57,7 +48,8 @@
       879,
       1673,
       1213
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "large_washer_2",
@@ -69,7 +61,8 @@
       633,
       1095,
       1420
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "large_washer_1",
@@ -81,7 +74,8 @@
       879,
       277,
       255
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "M8_nuts_3",
@@ -93,7 +87,8 @@
       634,
       1198,
       1421
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
@@ -105,7 +100,8 @@
       1883,
       173,
       159
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
@@ -117,7 +113,8 @@
       1471,
       180,
       182
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
@@ -129,7 +126,8 @@
       660,
       422,
       464
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
@@ -141,7 +139,8 @@
       962,
       191,
       213
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
@@ -153,7 +152,8 @@
       1931,
       157,
       160
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
@@ -165,7 +165,8 @@
       889,
       36,
       131
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
@@ -177,6 +178,7 @@
       660,
       97,
       64
-    ]
+    ],
+    "reason": "edge-score"
   }
 ]

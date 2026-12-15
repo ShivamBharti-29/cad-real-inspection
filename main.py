@@ -31,6 +31,7 @@ def run_inspection(json_path: str, mask_path: str, cad_path: str, real_path: str
             "status": "Present" if r["present"] else "Absent",
             "confidence_score": r["confidence_score"],
             "bbox": r["bbox"],
+            "reason": r.get("reason", "edge-score"),
         }
         for r in results
     ]

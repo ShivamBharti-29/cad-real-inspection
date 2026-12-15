@@ -9,19 +9,8 @@
       622,
       877,
       698
-    ]
-  },
-  {
-    "part_name": "Small_Washer_2",
-    "stencil_value": 8,
-    "status": "Absent",
-    "confidence_score": 0.167,
-    "bbox": [
-      534,
-      288,
-      1839,
-      1324
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "Bolts_M10_5",
@@ -33,19 +22,8 @@
       1163,
       1324,
       305
-    ]
-  },
-  {
-    "part_name": "Bolts_M10_4",
-    "stencil_value": 16,
-    "status": "Absent",
-    "confidence_score": 0.153,
-    "bbox": [
-      534,
-      288,
-      1838,
-      1324
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "Bolts_M10_1",
@@ -57,19 +35,8 @@
       413,
       81,
       1055
-    ]
-  },
-  {
-    "part_name": "Nuts_M8_2",
-    "stencil_value": 24,
-    "status": "Absent",
-    "confidence_score": 0.23,
-    "bbox": [
-      535,
-      288,
-      1837,
-      1324
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "Bolts_M8_4",
@@ -81,7 +48,8 @@
       1167,
       616,
       290
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "Bolts_M8_3",
@@ -93,31 +61,34 @@
       423,
       1332,
       872
-    ]
+    ],
+    "reason": "edge-score"
   },
   {
     "part_name": "Bolts_M8_2",
     "stencil_value": 30,
-    "status": "Present",
+    "status": "Absent",
     "confidence_score": 1.5,
     "bbox": [
       1073,
       651,
       120,
       136
-    ]
+    ],
+    "reason": "flat-region-blends-into-surface"
   },
   {
     "part_name": "Bolts_M8_1",
     "stencil_value": 31,
-    "status": "Present",
+    "status": "Absent",
     "confidence_score": 1.308,
     "bbox": [
       1766,
       658,
       123,
       134
-    ]
+    ],
+    "reason": "flat-region-blends-into-surface"
   },
   {
     "part_name": "Box",
@@ -129,6 +100,7 @@
       288,
       1837,
       1324
-    ]
+    ],
+    "reason": "edge-score"
   }
 ]

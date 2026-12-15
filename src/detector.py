@@ -41,6 +41,29 @@ def align_real_to_cad(cad_img: np.ndarray, real_img: np.ndarray) -> np.ndarray:
     return real_img
 
 
+def blends_into_surface(real_lab, core_mask, other_parts_mask, max_contrast=8.0, max_texture=6.0):
+    """
+    Secondary cue for a missing fastener: where a bolt/nut/washer should be, the real image
+    shows a flat patch (almost no texture) whose colour matches the surface around it,
+    e.g. an empty hole or a repainted area. Returns (blends_in, contrast, texture).
+    A real fastener is either textured (logo, thread, edges) or clearly different in colour.
+    """
+    inner = cv2.erode(core_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)), iterations=2)
+    if cv2.countNonZero(inner) < 50:
+        inner = core_mask
+    r = max(8, int(np.sqrt(cv2.countNonZero(core_mask)) * 0.35))
+    outer = cv2.dilate(core_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+    gap = cv2.dilate(core_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    ring = cv2.bitwise_and(outer, cv2.bitwise_not(gap))
+    ring = cv2.bitwise_and(ring, cv2.bitwise_not(other_parts_mask))
+    if cv2.countNonZero(ring) < 50:
+        return False, None, None
+
+    contrast = float(np.linalg.norm(real_lab[inner > 0].mean(0) - real_lab[ring > 0].mean(0)))
+    texture = float(real_lab[inner > 0].std(0).mean())
+    return (contrast < max_contrast and texture < max_texture), round(contrast, 2), round(texture, 2)
+
+
 def detect_parts_presence(
     cad_img: np.ndarray,
     real_img: np.ndarray,
@@ -51,6 +74,12 @@ def detect_parts_presence(
     real_aligned = align_real_to_cad(cad_img, real_img)
     cad_grad = compute_edge_gradient_map(cad_img)
     real_grad = compute_edge_gradient_map(real_aligned)
+
+    real_lab = cv2.cvtColor(real_aligned, cv2.COLOR_BGR2LAB).astype(np.float32)
+    small_parts_mask = np.zeros(real_aligned.shape[:2], np.uint8)
+    for p in visible_parts:
+        if p["area"] <= 50000:
+            small_parts_mask |= p.get("core_mask", p["mask"])
 
     results = []
     for part in visible_parts:
@@ -69,6 +98,18 @@ def detect_parts_presence(
         # Large panels (>50,000 px) have fewer interior edges than bolts/washers
         threshold = panel_threshold if part["area"] > 50000 else fastener_threshold
         is_present = combined_score >= threshold
+        reason = "edge-score"
+
+        # Second opinion for fasteners that the edge score accepted: an empty hole has
+        # strong rim edges but is flat and blends into the surface around it.
+        contrast = texture = None
+        if part["area"] <= 50000:
+            core = part.get("core_mask", part["mask"])
+            others = cv2.bitwise_and(small_parts_mask, cv2.bitwise_not(core))
+            blends, contrast, texture = blends_into_surface(real_lab, core, others)
+            if is_present and blends:
+                is_present = False
+                reason = "flat-region-blends-into-surface"
 
         results.append(
             {
@@ -77,6 +118,9 @@ def detect_parts_presence(
                 "confidence_score": round(float(combined_score), 3),
                 "real_edge_energy": round(real_energy, 2),
                 "cad_edge_energy": round(cad_energy, 2),
+                "surround_contrast": contrast,
+                "texture_std": texture,
+                "reason": reason,
             }
         )
 

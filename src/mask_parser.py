@@ -20,6 +20,15 @@ def extract_stencil_map(mask_img: np.ndarray) -> np.ndarray:
     return np.max(mask_img[:, :, :3], axis=2)
 
 
+def _largest_component(binary_mask: np.ndarray) -> np.ndarray:
+    """Returns only the biggest connected blob of a binary (0/255) mask."""
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(binary_mask, connectivity=8)
+    if n <= 1:
+        return binary_mask
+    best = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    return ((labels == best) * 255).astype(np.uint8)
+
+
 def load_part_masks(json_path: str, mask_path: str, min_pixel_area: int = 1500):
     with open(json_path, "r") as f:
         data = json.load(f)
@@ -41,8 +50,11 @@ def load_part_masks(json_path: str, mask_path: str, min_pixel_area: int = 1500):
         binary_mask = (stencil_map == stencil_val).astype(np.uint8) * 255
         pixel_count = cv2.countNonZero(binary_mask)
 
-        # Ignore parts occluded behind the box in this camera angle
-        if pixel_count < min_pixel_area:
+        # Ignore parts occluded behind the box in this camera angle.
+        # An occluded part can leave scattered stray pixels in the stencil, so the
+        # decision uses the largest connected blob, not the total pixel count.
+        core_mask = _largest_component(binary_mask)
+        if cv2.countNonZero(core_mask) < min_pixel_area:
             continue
 
         x, y, w, h = cv2.boundingRect(binary_mask)
@@ -55,6 +67,7 @@ def load_part_masks(json_path: str, mask_path: str, min_pixel_area: int = 1500):
                 "name": name,
                 "stencil_value": stencil_val,
                 "mask": binary_mask,
+                "core_mask": core_mask,
                 "bbox": (x, y, w, h),
                 "area": pixel_count,
                 "contours": contours,
