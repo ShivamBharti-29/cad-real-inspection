@@ -8,11 +8,17 @@ def render_comparison(
     results: list,
     output_path: str,
     skip_background_box: bool = True,
+    max_width: int = 3200,
 ):
     """
     Highlights Present parts in GREEN and Absent parts in RED on both
     the CAD reference image and the Real inspection image.
     """
+    # Text and line sizes scale with the image so labels stay readable after the
+    # final downscale (a 4032 px photo is saved as a ~3200 px wide comparison image).
+    panel_w = cad_img.shape[1]
+    k = max(1.0, panel_w / 1600.0)
+    line_w = max(2, int(round(2 * k)))
     cad_vis = cad_img.copy()
     real_vis = real_img.copy()
     cad_overlay = cad_vis.copy()
@@ -32,8 +38,8 @@ def render_comparison(
         real_overlay[mask_bool] = color
 
         # Draw crisp contour borders on both images
-        cv2.drawContours(cad_vis, item["contours"], -1, color, 2)
-        cv2.drawContours(real_vis, item["contours"], -1, color, 2)
+        cv2.drawContours(cad_vis, item["contours"], -1, color, line_w)
+        cv2.drawContours(real_vis, item["contours"], -1, color, line_w)
 
         # Add readable part status labels on the Real image
         x, y, w, h = item["bbox"]
@@ -41,11 +47,11 @@ def render_comparison(
         cv2.putText(
             real_vis,
             label,
-            (max(x - 10, 10), max(y - 8, 25)),
+            (max(x - 10, 10), max(y - 8, int(25 * k))),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
+            0.62 * k,
             color,
-            2,
+            line_w,
             cv2.LINE_AA,
         )
 
@@ -57,22 +63,29 @@ def render_comparison(
     cv2.putText(
         cad_out,
         "CAD REFERENCE (Green=Present, Red=Absent)",
-        (30, 50),
+        (int(30 * k), int(50 * k)),
         cv2.FONT_HERSHEY_SIMPLEX,
-        1.1,
+        1.1 * k,
         (255, 255, 255),
-        3,
+        max(3, int(round(3 * k))),
     )
     cv2.putText(
         real_out,
         "REAL INSPECTION (Green=Present, Red=Absent)",
-        (30, 50),
+        (int(30 * k), int(50 * k)),
         cv2.FONT_HERSHEY_SIMPLEX,
-        1.1,
+        1.1 * k,
         (255, 255, 255),
-        3,
+        max(3, int(round(3 * k))),
     )
 
     combined = np.hstack([cad_out, real_out])
+    if combined.shape[1] > max_width:
+        scale = max_width / combined.shape[1]
+        combined = cv2.resize(
+            combined,
+            (max_width, int(round(combined.shape[0] * scale))),
+            interpolation=cv2.INTER_AREA,
+        )
     cv2.imwrite(output_path, combined)
     return combined
